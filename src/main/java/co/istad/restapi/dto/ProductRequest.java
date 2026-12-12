@@ -1,4 +1,4 @@
-package co.istad.restapi;
+package co.istad.restapi.dto;
 
 public record ProductRequest(
         String name,

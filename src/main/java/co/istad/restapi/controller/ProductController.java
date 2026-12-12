@@ -1,5 +1,6 @@
-package co.istad.restapi;
+package co.istad.restapi.controller;
 
+import co.istad.restapi.dto.ProductRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
