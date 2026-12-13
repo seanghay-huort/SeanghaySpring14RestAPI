@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @NoArgsConstructor
 @Getter
@@ -30,4 +31,7 @@ public class Product {
 
     @ManyToOne
     private Category category;
+
+    @OneToMany
+    private List<OrderLine> orderLines;
 }
