@@ -1,0 +1,87 @@
+-- -- SQL = Structure Query Language
+-- -- 1. Create table, alter table
+-- -- 2. INSERT / DELETE / UPDATE / SELECT
+--
+-- CREATE TABLE categories (
+--                             id INT4 PRIMARY KEY,
+--                             name VARCHAR(24) UNIQUE NOT NULL ,
+--                             icon VARCHAR(255)
+-- );
+--
+-- CREATE TABLE products (
+--                           id SERIAL PRIMARY KEY,
+--                           name VARCHAR(30),
+--                           description TEXT,
+--                           price DECIMAL,
+--                           quantity INT4,
+--                           is_available BOOLEAN,
+--                           category_id INT4,
+--                           FOREIGN KEY (category_id) REFERENCES categories (id)
+-- );
+--
+-- -- Electronics, Decorations, Accessories
+-- -- insert many categories
+-- INSERT INTO public.categories (id, name, icon)
+-- VALUES
+--     ('1', 'Electronics', 'default.png'),
+--     ('2', 'Decorations', 'default.png'),
+--     ('3', 'Accessories', 'default.png');
+--
+-- INSERT INTO public.categories (id, name, icon)
+-- VALUES ('5', 'Beverage', 'default.png');
+--
+-- -- select all categories
+-- SELECT *
+-- FROM categories;
+--
+-- -- insert one product with update category_id
+-- INSERT INTO public.products (name, description, price, quantity, is_available, category_id)
+-- VALUES ('Pro Vida', 'Water', 2500, 1, true, 5);
+--
+-- -- insert one product with update category_id
+-- INSERT INTO public.products (name, description, price, quantity, is_available, category_id)
+-- VALUES ('Macbook M3 Pro',
+--         'Second Hand Mac',
+--         2500,
+--         2,
+--         true,
+--         1);
+--
+-- -- insert many product with update category_id
+-- INSERT INTO public.products (name, description, price, quantity, is_available, category_id)
+-- VALUES
+--     ('Vital Water', 'Water', 2500, 1, true, 5),
+--     ('Samsung TV', 'Electronic TV', 2000, 50, false, 1),
+--     ('Type C cable', 'Charger cable', 4000, 15, true, 3);
+--
+-- -- update product
+-- UPDATE products
+-- SET name = 'ICE Cola', description = 'Cambodia Cola brand', price = '3200'
+-- WHERE id = 3;
+--
+-- -- delete one record
+-- DELETE
+-- FROM products
+-- WHERE id = 8;
+--
+-- -- delete all
+-- TRUNCATE TABLE products RESTART IDENTITY;
+--
+-- -- select product where id = 3
+-- SELECT *
+-- FROM products
+-- WHERE id = 3;
+--
+-- -- select from big to small
+-- SELECT *
+-- FROM products
+-- ORDER BY quantity DESC;
+--
+-- -- select from small to big
+-- SELECT *
+-- FROM products
+-- ORDER BY quantity ASC;
+--
+-- -- select all product
+-- SELECT *
+-- FROM products;
