@@ -1,7 +1,8 @@
 package co.istad.restapi.service;
 
-import co.istad.restapi.dto.ProductRequest;
+import co.istad.restapi.dto.ProductCreateRequest;
+import co.istad.restapi.dto.ProductResponse;
 
 public interface ProductService {
-    void create(ProductRequest productRequest);
+    ProductResponse create(ProductCreateRequest productCreateRequest);
 }
