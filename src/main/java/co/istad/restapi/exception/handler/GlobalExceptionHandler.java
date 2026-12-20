@@ -5,7 +5,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,9 +31,9 @@ public class GlobalExceptionHandler {
         return pd;
     }
 
-    @ExceptionHandler(ResponseStatusException.class)
-    public ProblemDetail handle(ResponseStatusException e) {
-        log.error("ResponseStatusException occurred", e);
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ProblemDetail handle(HandlerMethodValidationException e) {
+        log.error("HandlerMethodValidationException occurred", e);
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(e.getStatusCode(), e.getReason());
         pd.setTitle("Business Logic Error");
         return pd;

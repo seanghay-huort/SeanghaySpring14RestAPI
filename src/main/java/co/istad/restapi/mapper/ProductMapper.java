@@ -1,33 +1,28 @@
 package co.istad.restapi.mapper;
 
-import co.istad.restapi.dto.CategoryResponse;
+import co.istad.restapi.dto.ProductCreateRequest;
 import co.istad.restapi.dto.ProductResponse;
 import co.istad.restapi.model.Category;
 import co.istad.restapi.model.Product;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class ProductMapper {
+@Mapper(componentModel = "spring", uses = {CategoryMapper.class})
+// componentModel = "spring" => Mark annotation @Componet with Impl Class
+public interface ProductMapper {
 
-    public ProductResponse toProductResponse(Product product) {
-        return ProductResponse.builder()
-                .id(product.getId())
-                .name(product.getName())
-                .description(product.getDescription())
-                .price(product.getPrice())
-                .quantity(product.getQuantity())
-                .category(toCategoryResponse(product.getCategory()))
-                .isAvailable(product.getIsAvailable())
-                .build();
-    }
+    // Source Type => Parameter
+    // Target Type => Return Type
+    ProductResponse toProductResponse(Product product);
 
-    public CategoryResponse toCategoryResponse(Category category) {
-        if (category == null)
-            return null;
-        return new CategoryResponse(
-                category.getId(),
-                category.getName(),
-                category.getIcon()
-        );
-    }
+    @Mapping(target = "category.id", source = "categoryId")
+    Product toProduct(ProductCreateRequest productCreateRequest);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "name", source = "productCreateRequest.name")
+    @Mapping(target = "category", source = "category")
+    Product toProduct(ProductCreateRequest productCreateRequest, Category category);
+
+    // -> mean ignore mapping field name
+//    @Mapping(target = "name", ignore = true)
 }
