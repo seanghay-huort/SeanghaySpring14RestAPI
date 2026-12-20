@@ -7,6 +7,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
@@ -14,7 +19,15 @@ public class GlobalExceptionHandler {
     public ProblemDetail handle(MethodArgumentNotValidException e) {
         log.error("Payload Validation error occurred", e);
         ProblemDetail pd = e.getBody();
-        pd.setTitle("Payload Request is invalid");
+
+        List<Map<String, Object>> errors = new ArrayList<>();
+        e.getFieldErrors().forEach(fieldError -> {
+           Map<String, Object> eachError = new HashMap<>();
+           eachError.put("field", fieldError.getField());
+           eachError.put("reason", fieldError.getDefaultMessage());
+           errors.add(eachError);
+        });
+        pd.setProperty("errors", errors);
         return pd;
     }
 

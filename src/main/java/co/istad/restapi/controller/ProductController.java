@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/products")
 @Slf4j
@@ -20,8 +22,8 @@ public class ProductController {
 
     //select all product
     @GetMapping
-    public void selectAllProducts() {
-        log.info("Select All Products");
+    public List<ProductResponse> findAll() {
+        return productService.findAll();
     }
 
     @ResponseStatus(HttpStatus.CREATED)

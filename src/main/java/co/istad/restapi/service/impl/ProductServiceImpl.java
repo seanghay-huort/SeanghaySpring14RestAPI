@@ -3,6 +3,7 @@ package co.istad.restapi.service.impl;
 import co.istad.restapi.dto.CategoryResponse;
 import co.istad.restapi.dto.ProductCreateRequest;
 import co.istad.restapi.dto.ProductResponse;
+import co.istad.restapi.mapper.ProductMapper;
 import co.istad.restapi.model.Category;
 import co.istad.restapi.model.Product;
 import co.istad.restapi.repository.CategoryRepository;
@@ -14,12 +15,23 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final ProductMapper productMapper;
+
+    @Override
+    public List<ProductResponse> findAll() {
+        return productRepository.findAll()
+                .stream()
+                .map(productMapper::toProductResponse)
+                .toList();
+    }
 
     @Override
     public ProductResponse create(ProductCreateRequest productCreateRequest) {
@@ -43,14 +55,7 @@ public class ProductServiceImpl implements ProductService {
         product = productRepository.save(product);
         log.info("Product is saved with id: {}", product.getId());
 
-        return ProductResponse.builder()
-                .id(product.getId())
-                .name(product.getName())
-                .description(product.getDescription())
-                .price(product.getPrice())
-                .quantity(product.getQuantity())
-                .category(new CategoryResponse(category.getId(), category.getName(), category.getIcon()))
-                .isAvailable(product.getIsAvailable())
-                .build();
+        return productMapper.toProductResponse(product);
     }
+
 }
